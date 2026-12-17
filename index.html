@@ -63,6 +63,8 @@ header p{margin:0 auto;max-width:720px;color:#d9e8f7}
 .qtext{font-size:1.18rem;font-weight:700;margin:16px 0 12px;white-space:pre-wrap}
 .qtext .en,.passage .en{direction:ltr;text-align:left}
 img.qimg{max-width:100%;border:1px solid var(--line);border-radius:12px;margin:8px 0;background:#fff}
+.figure{border:1px solid var(--line);border-radius:14px;background:#fbfdff;padding:14px;margin:12px 0;text-align:center}
+.figure svg{max-width:100%;height:auto;max-height:420px}
 .options{display:grid;gap:10px;margin:12px 0}
 .opt{text-align:start;background:#fbfdff;border:2px solid var(--line);border-radius:14px;padding:12px 16px;font-size:1.05rem;transition:.12s;width:100%}
 .opt:hover{border-color:var(--teal)}
@@ -184,6 +186,7 @@ function renderQuestion(keepScroll){
     <div class="progress"><i style="width:${(idx)/total*100}%"></i></div>`;
   if(q.passage)h+=`<div class="passage" ${q.lang==='en'?'dir="ltr" style="text-align:left"':''}>${esc(q.passage)}</div>`;
   h+=`<div class="qtext" ${q.lang==='en'?'dir="ltr" style="text-align:left"':''}>${esc(q.text)}</div>`;
+  if(q.figureSvg)h+=`<div class="figure">${q.figureSvg}</div>`;
   if(q.image)h+=`<img class="qimg" src="${esc(q.image)}" alt="صورة مرتبطة بالسؤال">`;
   const checked=quiz.checked[idx], chosen=quiz.answers[idx];
   if(q.type==='essay'){
@@ -273,13 +276,13 @@ function finishQuiz(){
     </div></div><div class="review">`;
   m.questions.forEach((qq,i)=>{
     if(qq.type==='essay'){
-      h+=`<div class="item"><p><b>السؤال ${i+1} (مقالي):</b> ${esc(qq.text)}</p>
+      h+=`<div class="item"><p><b>السؤال ${i+1} (مقالي):</b> ${esc(qq.text)}</p>${qq.figureSvg?`<div class="figure">${qq.figureSvg}</div>`:''}
       <p class="muted">إجابتك: ${esc(quiz.answers[i]||'— لم تُجب —')}</p>
       <p><b>الإجابة النموذجية:</b> ${esc(qq.modelAnswer||'')}</p>${qq.explanation?`<p>${esc(qq.explanation)}</p>`:''}</div>`;
     }else{
       const opts=qq.type==='tf'?['صواب','خطأ']:(qq.options||[]);
       const ok=quiz.answers[i]===qq.answer;
-      h+=`<div class="item ${ok?'ok':'no'}"><p><b>السؤال ${i+1}:</b> ${esc(qq.text)}</p>
+      h+=`<div class="item ${ok?'ok':'no'}"><p><b>السؤال ${i+1}:</b> ${esc(qq.text)}</p>${qq.figureSvg?`<div class="figure">${qq.figureSvg}</div>`:''}
       <p>${ok?'✓ إجابتك صحيحة':'✗ إجابتك: '+esc(opts[quiz.answers[i]]??'— لم تُجب —')}</p>
       ${ok?'':`<p><b>الإجابة الصحيحة:</b> ${esc(opts[qq.answer])}</p>`}
       ${qq.explanation?`<p>${esc(qq.explanation)}</p>`:''}</div>`;
