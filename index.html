@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>اختبارات مركزية — مدرسة تربية الأجيال الأهلية</title>
+<meta name="description" content="نماذج اختبارات مركزية تفاعلية للصفين الثاني والثالث المتوسط — مدرسة تربية الأجيال الأهلية">
+<style>
+:root{--navy:#123a6d;--navy2:#0b2a52;--teal:#0e9594;--teal2:#0b7a79;--gold:#f4b942;--bg:#f2f6fb;--card:#fff;--text:#17263b;--muted:#5b6b80;--line:#dbe5f0;--good:#12805c;--goodbg:#e6f6ef;--bad:#c0392b;--badbg:#fdecea;--radius:18px;--shadow:0 10px 30px rgba(18,58,109,.10)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font-family:"Segoe UI",Tahoma,Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.75}
+a{color:inherit;text-decoration:none}button{font-family:inherit;cursor:pointer}
+header{background:linear-gradient(135deg,var(--navy2),var(--navy) 55%,var(--teal2));color:#fff;padding:34px 18px 54px;text-align:center;position:relative;overflow:hidden}
+header::after{content:"";position:absolute;inset:auto -10% -70px -10%;height:110px;background:var(--bg);border-radius:50% 50% 0 0}
+.badge{display:inline-block;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.35);padding:3px 16px;border-radius:999px;font-size:.92rem}
+header h1{margin:12px 0 4px;font-size:clamp(1.7rem,4.5vw,2.7rem);line-height:1.35}
+header p{margin:0 auto;max-width:720px;color:#d9e8f7}
+.wrap{max-width:1080px;margin:-34px auto 60px;padding:0 16px;position:relative;z-index:2}
+.stats{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-bottom:22px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:8px 22px;box-shadow:var(--shadow);text-align:center;min-width:130px}
+.stat b{display:block;font-size:1.35rem;color:var(--navy)}
+.stat span{color:var(--muted);font-size:.9rem}
+.grade{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:22px;margin-bottom:22px}
+.grade h2{margin:0 0 4px;color:var(--navy);font-size:1.45rem}
+.grade .sub{color:var(--muted);margin:0 0 16px}
+.subjects{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px}
+.subject{border:2px solid var(--line);border-radius:16px;padding:18px;transition:.15s;background:#fbfdff;display:block}
+.subject:hover{border-color:var(--teal);transform:translateY(-2px)}
+.subject .icon{font-size:1.9rem;line-height:1}
+.subject h3{margin:8px 0 2px;font-size:1.15rem}
+.subject p{margin:0;color:var(--muted);font-size:.93rem}
+.subject .count{display:inline-block;margin-top:10px;background:#e8f4f4;color:var(--teal2);border-radius:999px;padding:1px 12px;font-size:.88rem;font-weight:600}
+.crumb{color:var(--muted);font-size:.95rem;margin:6px 0 14px}
+.crumb a{color:var(--navy);font-weight:600}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:22px}
+.panel h2{margin-top:0;color:var(--navy)}
+.models{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.model{border:2px solid var(--line);border-radius:16px;padding:16px;background:#fbfdff}
+.model h3{margin:0 0 4px;font-size:1.05rem}
+.model p{margin:0 0 10px;color:var(--muted);font-size:.92rem}
+.tag{display:inline-block;border-radius:999px;padding:0 11px;font-size:.82rem;font-weight:700;margin-inline-end:6px}
+.tag.pdf{background:#eaf0fb;color:var(--navy)}
+.tag.ours{background:#fff3d6;color:#8a5d00}
+.tag.done{background:var(--goodbg);color:var(--good)}
+.btn{display:inline-block;border:0;border-radius:12px;padding:9px 20px;font-size:1rem;font-weight:700;background:var(--teal);color:#fff;transition:.15s}
+.btn:hover{background:var(--teal2)}
+.btn.secondary{background:#e8f0f8;color:var(--navy)}
+.btn.gold{background:var(--gold);color:#4a3200}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.modepick{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
+.progress{height:12px;background:#e3ecf6;border-radius:999px;overflow:hidden;margin:10px 0 4px}
+.progress i{display:block;height:100%;background:linear-gradient(90deg,var(--teal),var(--navy));border-radius:999px;transition:width .3s}
+.qmeta{display:flex;justify-content:space-between;flex-wrap:wrap;color:var(--muted);font-size:.93rem}
+.passage{background:#f7faff;border:1px solid var(--line);border-inline-start:5px solid var(--navy);border-radius:12px;padding:14px 18px;margin:14px 0;white-space:pre-wrap}
+.qtext{font-size:1.18rem;font-weight:700;margin:16px 0 12px;white-space:pre-wrap}
+.qtext .en,.passage .en{direction:ltr;text-align:left}
+img.qimg{max-width:100%;border:1px solid var(--line);border-radius:12px;margin:8px 0;background:#fff}
+.options{display:grid;gap:10px;margin:12px 0}
+.opt{text-align:start;background:#fbfdff;border:2px solid var(--line);border-radius:14px;padding:12px 16px;font-size:1.05rem;transition:.12s;width:100%}
+.opt:hover{border-color:var(--teal)}
+.opt .letter{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;background:#e8f0f8;color:var(--navy);font-weight:800;margin-inline-end:10px;flex:none}
+.opt.sel{border-color:var(--navy);background:#eaf0fb}
+.opt.correct{border-color:var(--good);background:var(--goodbg)}
+.opt.wrong{border-color:var(--bad);background:var(--badbg)}
+.opt:disabled{cursor:default;color:inherit}
+textarea{width:100%;min-height:110px;border:2px solid var(--line);border-radius:14px;padding:12px;font-family:inherit;font-size:1.05rem;resize:vertical}
+.feedback{border-radius:14px;padding:14px 18px;margin:14px 0;display:none;white-space:pre-wrap}
+.feedback.show{display:block}
+.feedback.good{background:var(--goodbg);border:1px solid var(--good)}
+.feedback.bad{background:var(--badbg);border:1px solid var(--bad)}
+.feedback.info{background:#fff8e6;border:1px solid var(--gold)}
+.navrow{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:18px}
+.score{text-align:center;padding:10px 0}
+.score .big{font-size:3rem;font-weight:800;color:var(--navy);line-height:1.2}
+.review{margin-top:18px;display:grid;gap:12px}
+.review .item{border:1px solid var(--line);border-radius:14px;padding:14px 18px;background:#fbfdff}
+.review .item.ok{border-inline-start:5px solid var(--good)}
+.review .item.no{border-inline-start:5px solid var(--bad)}
+.review p{margin:4px 0}
+.muted{color:var(--muted)} .ltr{direction:ltr;text-align:left}
+.timer{font-weight:800;color:var(--navy)}
+footer{text-align:center;color:var(--muted);padding:26px 16px 40px;font-size:.95rem}
+@media(max-width:560px){.panel,.grade{padding:16px}.stat{min-width:100px;padding:6px 12px}}
+</style>
+</head>
+<body>
+<header>
+  <span class="badge">مدرسة تربية الأجيال الأهلية</span>
+  <h1>الاختبارات المركزية</h1>
+  <p>نماذج اختبارات تفاعلية للصفين الثاني والثالث المتوسط — حلّ السؤال وشاهد الإجابة والشرح مباشرة، أو جرّب محاكاة كاملة للاختبار بمؤقّت.</p>
+</header>
+<main class="wrap" id="app"></main>
+<footer>اختبارات مركزية — مدرسة تربية الأجيال الأهلية · نماذج تدريبية لمساعدة الطلاب على الاستعداد، وليست أسئلة الاختبار الرسمي.</footer>
+<script src="data.js"></script>
+<script>
+const DATA = window.EXAM_DATA || {grades:[]};
+const app = document.getElementById('app');
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const LETTERS = ['أ','ب','ج','د','هـ','و'];
+let quiz = null, timerId = null;
+
+function allModels(){const out=[];DATA.grades.forEach(g=>g.subjects.forEach(s=>s.models.forEach(m=>out.push({g,s,m}))));return out;}
+function totalQuestions(){return allModels().reduce((a,x)=>a+x.m.questions.length,0);}
+function findGrade(id){return DATA.grades.find(g=>g.id===id);}
+function findSubject(gid,sid){const g=findGrade(gid);return g?{g,s:g.subjects.find(s=>s.id===sid)}:{};}
+function findModel(gid,sid,mid){const {g,s}=findSubject(gid,sid);return {g,s,m:s?s.models.find(m=>m.id===mid):null};}
+function savedScore(mid){try{return JSON.parse(localStorage.getItem('score:'+mid)||'null');}catch(e){return null;}}
+
+function home(){
+  stopTimer(); quiz=null;
+  const models=allModels();
+  let h=`<div class="stats">
+    <div class="stat"><b>${DATA.grades.length}</b><span>صفّان دراسيان</span></div>
+    <div class="stat"><b>${DATA.grades.reduce((a,g)=>a+g.subjects.length,0)}</b><span>أقسام مواد</span></div>
+    <div class="stat"><b>${models.length}</b><span>نموذج اختبار</span></div>
+    <div class="stat"><b>${totalQuestions()}</b><span>سؤال تفاعلي</span></div></div>`;
+  DATA.grades.forEach(g=>{
+    h+=`<section class="grade"><h2>${esc(g.name)}</h2><p class="sub">اختر المادة لعرض نماذجها التفاعلية</p><div class="subjects">`;
+    g.subjects.forEach(s=>{
+      const q=s.models.reduce((a,m)=>a+m.questions.length,0);
+      h+=`<a class="subject" href="#/${g.id}/${s.id}"><div class="icon">${esc(s.icon||'📝')}</div><h3>${esc(s.name)}</h3><p>${esc(s.scope||'')}</p><span class="count">${s.models.length} نموذج · ${q} سؤال</span></a>`;
+    });
+    h+='</div></section>';
+  });
+  app.innerHTML=h; window.scrollTo(0,0);
+}
+
+function subjectPage(gid,sid){
+  stopTimer(); quiz=null;
+  const {g,s}=findSubject(gid,sid);
+  if(!g||!s){home();return;}
+  let h=`<p class="crumb"><a href="#/">الرئيسية</a> ← ${esc(g.name)} ← ${esc(s.name)}</p>
+  <section class="panel"><h2>${esc(s.icon||'')} ${esc(s.name)} — ${esc(g.name)}</h2>
+  <p class="muted">${esc(s.scope||'')}</p><div class="models">`;
+  s.models.forEach(m=>{
+    const sc=savedScore(m.id);
+    h+=`<div class="model"><h3>${esc(m.title)}</h3>
+      <p><span class="tag ${m.source==='pdf'?'pdf':'ours'}">${m.source==='pdf'?'من نماذج المدرسة':'نموذج تدريبي من إعدادنا'}</span>
+      ${sc?`<span class="tag done">أفضل نتيجة: ${sc.best} من ${sc.total}</span>`:''}</p>
+      <p>${m.questions.length} سؤال · ${m.points||m.questions.reduce((a,q)=>a+(q.points||1),0)} درجة${m.minutes?` · ${m.minutes} دقيقة`:''}</p>
+      <div class="modepick">
+        <a class="btn" href="#/${g.id}/${s.id}/${m.id}/train">تدريب فوري</a>
+        <a class="btn secondary" href="#/${g.id}/${s.id}/${m.id}/exam">محاكاة اختبار</a>
+      </div></div>`;
+  });
+  h+='</div></section>';
+  app.innerHTML=h; window.scrollTo(0,0);
+}
+
+function startQuiz(gid,sid,mid,mode){
+  const {g,s,m}=findModel(gid,sid,mid);
+  if(!m){home();return;}
+  quiz={g,s,m,mode,idx:0,answers:{},checked:{},seconds:(m.minutes||60)*60,finished:false};
+  renderQuestion();
+  if(mode==='exam'){stopTimer();timerId=setInterval(()=>{quiz.seconds--;const t=document.getElementById('timer');if(t)t.textContent=fmtTime(quiz.seconds);if(quiz.seconds<=0)finishQuiz();},1000);}
+}
+function stopTimer(){if(timerId){clearInterval(timerId);timerId=null;}}
+function fmtTime(sec){sec=Math.max(0,sec);return Math.floor(sec/60)+':'+String(sec%60).padStart(2,'0');}
+
+function renderQuestion(){
+  const {g,s,m,mode,idx}=quiz, q=m.questions[idx], total=m.questions.length;
+  const answered=Object.keys(quiz.answers).length;
+  let h=`<p class="crumb"><a href="#/">الرئيسية</a> ← <a href="#/${g.id}/${s.id}">${esc(s.name)} — ${esc(g.name)}</a> ← ${esc(m.title)}</p>
+  <section class="panel">
+    <div class="qmeta"><span>${mode==='train'?'وضع التدريب الفوري':'محاكاة اختبار'} · السؤال ${idx+1} من ${total}</span>
+    ${mode==='exam'?`<span class="timer">الوقت المتبقي: <span id="timer">${fmtTime(quiz.seconds)}</span></span>`:`<span>أجبت عن ${answered} من ${total}</span>`}</div>
+    <div class="progress"><i style="width:${(idx)/total*100}%"></i></div>`;
+  if(q.passage)h+=`<div class="passage" ${q.lang==='en'?'dir="ltr" style="text-align:left"':''}>${esc(q.passage)}</div>`;
+  h+=`<div class="qtext" ${q.lang==='en'?'dir="ltr" style="text-align:left"':''}>${esc(q.text)}</div>`;
+  if(q.image)h+=`<img class="qimg" src="${esc(q.image)}" alt="صورة مرتبطة بالسؤال">`;
+  const checked=quiz.checked[idx], chosen=quiz.answers[idx];
+  if(q.type==='essay'){
+    h+=`<textarea id="essay" placeholder="اكتب إجابتك هنا..." ${checked?'disabled':''}>${esc(chosen||'')}</textarea>`;
+  }else{
+    const opts=q.type==='tf'?['صواب','خطأ']:(q.options||[]);
+    h+='<div class="options">';
+    opts.forEach((op,i)=>{
+      let cls='opt';
+      if(chosen===i)cls+=' sel';
+      if(checked&&mode==='train'){if(i===q.answer)cls+=' correct';else if(chosen===i)cls+=' wrong';}
+      h+=`<button class="${cls}" ${checked?'disabled':''} onclick="choose(${i})" ${q.lang==='en'?'dir="ltr" style="text-align:left"':''}><span class="letter">${q.type==='tf'?(i===0?'✓':'✗'):LETTERS[i]}</span>${esc(op)}</button>`;
+    });
+    h+='</div>';
+  }
+  h+='<div class="feedback" id="fb"></div>';
+  h+=`<div class="navrow">
+    <button class="btn secondary" onclick="move(-1)" ${idx===0?'disabled':''}>السابق</button>
+    <span>`;
+  if(mode==='train'&&!checked)h+=`<button class="btn gold" onclick="checkAnswer()">إظهار الإجابة</button> `;
+  if(idx<total-1)h+=`<button class="btn" onclick="move(1)">التالي</button>`;
+  else h+=`<button class="btn" onclick="finishQuiz()">إنهاء وعرض النتيجة</button>`;
+  h+='</span></div></section>';
+  app.innerHTML=h; window.scrollTo(0,0);
+  if(checked&&mode==='train')showFeedback();
+}
+function choose(i){if(quiz.checked[quiz.idx])return;quiz.answers[quiz.idx]=i;renderQuestion();}
+function currentEssay(){const t=document.getElementById('essay');return t?t.value.trim():'';}
+function checkAnswer(){
+  const q=quiz.m.questions[quiz.idx];
+  if(q.type==='essay'){quiz.answers[quiz.idx]=currentEssay();}
+  if(quiz.answers[quiz.idx]===undefined||quiz.answers[quiz.idx]===''){alert('اختر إجابة أولًا');return;}
+  quiz.checked[quiz.idx]=true; renderQuestion();
+}
+function showFeedback(){
+  const q=quiz.m.questions[quiz.idx], chosen=quiz.answers[quiz.idx], fb=document.getElementById('fb');
+  if(!fb)return;
+  if(q.type==='essay'){
+    fb.className='feedback show info';
+    fb.innerHTML=`<b>الإجابة النموذجية:</b>\n${esc(q.modelAnswer||'')}${q.explanation?`\n\n${esc(q.explanation)}`:''}\n\nقارن إجابتك بالإجابة النموذجية وقيّم نفسك.`;
+    return;
+  }
+  const opts=q.type==='tf'?['صواب','خطأ']:(q.options||[]);
+  const ok=chosen===q.answer;
+  fb.className='feedback show '+(ok?'good':'bad');
+  fb.innerHTML=(ok?'<b>إجابة صحيحة، أحسنت!</b>':`<b>إجابة غير صحيحة.</b> الإجابة الصحيحة: <b>${esc(opts[q.answer])}</b>`)
+    +(q.explanation?`\n${esc(q.explanation)}`:'');
+}
+function move(d){
+  const q=quiz.m.questions[quiz.idx];
+  if(q.type==='essay'&&!quiz.checked[quiz.idx]){const v=currentEssay();if(v)quiz.answers[quiz.idx]=v;}
+  quiz.idx=Math.min(quiz.m.questions.length-1,Math.max(0,quiz.idx+d));
+  renderQuestion();
+}
+function gradeQuiz(){
+  let score=0,total=0,correct=0,objective=0;
+  quiz.m.questions.forEach((q,i)=>{
+    total+=q.points||1;
+    if(q.type!=='essay'){objective++;if(quiz.answers[i]===q.answer){score+=q.points||1;correct++;}}
+  });
+  return {score,total,correct,objective};
+}
+function finishQuiz(){
+  const q=quiz.m.questions[quiz.idx];
+  if(q&&q.type==='essay'&&!quiz.checked[quiz.idx]){const v=currentEssay();if(v)quiz.answers[quiz.idx]=v;}
+  stopTimer(); quiz.finished=true;
+  const r=gradeQuiz(), {g,s,m}=quiz;
+  const prev=savedScore(m.id);
+  const best=Math.max(prev?prev.best:0,r.score);
+  try{localStorage.setItem('score:'+m.id,JSON.stringify({best,total:r.total}));}catch(e){}
+  const pct=r.total?Math.round(r.score/r.total*100):0;
+  let h=`<p class="crumb"><a href="#/">الرئيسية</a> ← <a href="#/${g.id}/${s.id}">${esc(s.name)} — ${esc(g.name)}</a> ← ${esc(m.title)}</p>
+  <section class="panel"><div class="score">
+    <div class="big">${r.score} من ${r.total}</div>
+    <p>نتيجتك في الأسئلة الموضوعية: ${pct}% · إجابات صحيحة ${r.correct} من ${r.objective} سؤالًا موضوعيًا${m.questions.some(x=>x.type==='essay')?' · الأسئلة المقالية تُراجع بالإجابة النموذجية أسفل':''}</p>
+    <div class="modepick" style="justify-content:center">
+      <a class="btn" href="#/${g.id}/${s.id}/${m.id}/train">إعادة التدريب</a>
+      <a class="btn secondary" href="#/${g.id}/${s.id}">نماذج ${esc(s.name)} الأخرى</a>
+      <a class="btn secondary" href="#/">الصفحة الرئيسية</a>
+    </div></div><div class="review">`;
+  m.questions.forEach((qq,i)=>{
+    if(qq.type==='essay'){
+      h+=`<div class="item"><p><b>السؤال ${i+1} (مقالي):</b> ${esc(qq.text)}</p>
+      <p class="muted">إجابتك: ${esc(quiz.answers[i]||'— لم تُجب —')}</p>
+      <p><b>الإجابة النموذجية:</b> ${esc(qq.modelAnswer||'')}</p>${qq.explanation?`<p>${esc(qq.explanation)}</p>`:''}</div>`;
+    }else{
+      const opts=qq.type==='tf'?['صواب','خطأ']:(qq.options||[]);
+      const ok=quiz.answers[i]===qq.answer;
+      h+=`<div class="item ${ok?'ok':'no'}"><p><b>السؤال ${i+1}:</b> ${esc(qq.text)}</p>
+      <p>${ok?'✓ إجابتك صحيحة':'✗ إجابتك: '+esc(opts[quiz.answers[i]]??'— لم تُجب —')}</p>
+      ${ok?'':`<p><b>الإجابة الصحيحة:</b> ${esc(opts[qq.answer])}</p>`}
+      ${qq.explanation?`<p>${esc(qq.explanation)}</p>`:''}</div>`;
+    }
+  });
+  h+='</div></section>';
+  app.innerHTML=h; window.scrollTo(0,0);
+}
+
+function route(){
+  const parts=location.hash.replace(/^#\/?/,'').split('/').filter(Boolean);
+  if(parts.length===0)home();
+  else if(parts.length===2)subjectPage(parts[0],parts[1]);
+  else if(parts.length===4)startQuiz(parts[0],parts[1],parts[2],parts[3]==='exam'?'exam':'train');
+  else home();
+}
+window.addEventListener('hashchange',route);
+route();
+</script>
+</body>
+</html>
