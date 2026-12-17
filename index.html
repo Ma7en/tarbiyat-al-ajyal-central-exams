@@ -51,6 +51,13 @@ header p{margin:0 auto;max-width:720px;color:#d9e8f7}
 .progress{height:12px;background:#e3ecf6;border-radius:999px;overflow:hidden;margin:10px 0 4px}
 .progress i{display:block;height:100%;background:linear-gradient(90deg,var(--teal),var(--navy));border-radius:999px;transition:width .3s}
 .qmeta{display:flex;justify-content:space-between;flex-wrap:wrap;color:var(--muted);font-size:.93rem}
+.qnums{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 2px}
+.qnum{width:38px;height:38px;border-radius:10px;border:2px solid var(--line);background:#fbfdff;color:var(--navy);font-weight:700;font-size:.95rem;padding:0;transition:.12s}
+.qnum:hover{border-color:var(--teal)}
+.qnum.answered{background:#e8f4f4;border-color:var(--teal);color:var(--teal2)}
+.qnum.correct{background:var(--goodbg);border-color:var(--good);color:var(--good)}
+.qnum.wrong{background:var(--badbg);border-color:var(--bad);color:var(--bad)}
+.qnum.current{background:var(--navy);border-color:var(--navy);color:#fff}
 .passage{background:#f7faff;border:1px solid var(--line);border-inline-start:5px solid var(--navy);border-radius:12px;padding:14px 18px;margin:14px 0;white-space:pre-wrap}
 .qtext{font-size:1.18rem;font-weight:700;margin:16px 0 12px;white-space:pre-wrap}
 .qtext .en,.passage .en{direction:ltr;text-align:left}
@@ -163,8 +170,15 @@ function renderQuestion(keepScroll){
   const answered=Object.keys(quiz.answers).length;
   let h=`<p class="crumb"><a href="#/">الرئيسية</a> ← <a href="#/${g.id}/${s.id}">${esc(s.name)} — ${esc(g.name)}</a> ← ${esc(m.title)}</p>
   <section class="panel">
-    <div class="qmeta"><span>${mode==='train'?'وضع التدريب الفوري':'محاكاة اختبار'} · السؤال ${idx+1} من ${total}</span>
+    <div class="qmeta"><span>${mode==='train'?'وضع التدريب الفوري':'محاكاة اختبار'}</span>
     ${mode==='exam'?`<span class="timer">الوقت المتبقي: <span id="timer">${fmtTime(quiz.seconds)}</span></span>`:`<span>أجبت عن ${answered} من ${total}</span>`}</div>
+    <div class="qnums">${m.questions.map((qq,i)=>{
+      let cls='qnum';
+      if(quiz.checked[i]&&mode==='train'&&qq.type!=='essay')cls+=quiz.answers[i]===qq.answer?' correct':' wrong';
+      else if(quiz.answers[i]!==undefined&&quiz.answers[i]!=='')cls+=' answered';
+      if(i===idx)cls+=' current';
+      return `<button class="${cls}" onclick="goTo(${i})" title="السؤال ${i+1}">${i+1}</button>`;
+    }).join('')}</div>
     <div class="progress"><i style="width:${(idx)/total*100}%"></i></div>`;
   if(q.passage)h+=`<div class="passage" ${q.lang==='en'?'dir="ltr" style="text-align:left"':''}>${esc(q.passage)}</div>`;
   h+=`<div class="qtext" ${q.lang==='en'?'dir="ltr" style="text-align:left"':''}>${esc(q.text)}</div>`;
@@ -216,6 +230,12 @@ function showFeedback(){
   fb.className='feedback show '+(ok?'good':'bad');
   fb.innerHTML=(ok?'<b>إجابة صحيحة، أحسنت!</b>':`<b>إجابة غير صحيحة.</b> الإجابة الصحيحة: <b>${esc(opts[q.answer])}</b>`)
     +(q.explanation?`\n${esc(q.explanation)}`:'');
+}
+function goTo(i){
+  const q=quiz.m.questions[quiz.idx];
+  if(q.type==='essay'&&!quiz.checked[quiz.idx]){const v=currentEssay();if(v)quiz.answers[quiz.idx]=v;}
+  quiz.idx=Math.min(quiz.m.questions.length-1,Math.max(0,i));
+  renderQuestion(true);
 }
 function move(d){
   const q=quiz.m.questions[quiz.idx];
