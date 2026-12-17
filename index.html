@@ -135,7 +135,7 @@ function subjectPage(gid,sid){
   s.models.forEach(m=>{
     const sc=savedScore(m.id);
     h+=`<div class="model"><h3>${esc(m.title)}</h3>
-      <p><span class="tag ${m.source==='pdf'?'pdf':'ours'}">${m.source==='pdf'?'من نماذج المدرسة':'نموذج تدريبي من إعدادنا'}</span>
+      <p><span class="tag ${m.source==='pdf'?'pdf':'ours'}">${m.source==='pdf'?'نموذج اختبار مركزي':'نموذج تدريبي من إعدادنا'}</span>
       ${sc?`<span class="tag done">أفضل نتيجة: ${sc.best} من ${sc.total}</span>`:''}</p>
       <p>${m.questions.length} سؤال · ${m.points||m.questions.reduce((a,q)=>a+(q.points||1),0)} درجة${m.minutes?` · ${m.minutes} دقيقة`:''}</p>
       <div class="modepick">
@@ -157,7 +157,8 @@ function startQuiz(gid,sid,mid,mode){
 function stopTimer(){if(timerId){clearInterval(timerId);timerId=null;}}
 function fmtTime(sec){sec=Math.max(0,sec);return Math.floor(sec/60)+':'+String(sec%60).padStart(2,'0');}
 
-function renderQuestion(){
+function renderQuestion(keepScroll){
+  const scrollY=keepScroll?window.scrollY:0;
   const {g,s,m,mode,idx}=quiz, q=m.questions[idx], total=m.questions.length;
   const answered=Object.keys(quiz.answers).length;
   let h=`<p class="crumb"><a href="#/">الرئيسية</a> ← <a href="#/${g.id}/${s.id}">${esc(s.name)} — ${esc(g.name)}</a> ← ${esc(m.title)}</p>
@@ -190,16 +191,17 @@ function renderQuestion(){
   if(idx<total-1)h+=`<button class="btn" onclick="move(1)">التالي</button>`;
   else h+=`<button class="btn" onclick="finishQuiz()">إنهاء وعرض النتيجة</button>`;
   h+='</span></div></section>';
-  app.innerHTML=h; window.scrollTo(0,0);
+  app.innerHTML=h;
   if(checked&&mode==='train')showFeedback();
+  window.scrollTo(0,scrollY);
 }
-function choose(i){if(quiz.checked[quiz.idx])return;quiz.answers[quiz.idx]=i;renderQuestion();}
+function choose(i){if(quiz.checked[quiz.idx])return;quiz.answers[quiz.idx]=i;renderQuestion(true);}
 function currentEssay(){const t=document.getElementById('essay');return t?t.value.trim():'';}
 function checkAnswer(){
   const q=quiz.m.questions[quiz.idx];
   if(q.type==='essay'){quiz.answers[quiz.idx]=currentEssay();}
   if(quiz.answers[quiz.idx]===undefined||quiz.answers[quiz.idx]===''){alert('اختر إجابة أولًا');return;}
-  quiz.checked[quiz.idx]=true; renderQuestion();
+  quiz.checked[quiz.idx]=true; renderQuestion(true);
 }
 function showFeedback(){
   const q=quiz.m.questions[quiz.idx], chosen=quiz.answers[quiz.idx], fb=document.getElementById('fb');
