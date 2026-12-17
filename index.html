@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>اختبارات مركزية — مدرسة تربية الأجيال الأهلية</title>
-<meta name="description" content="نماذج اختبارات مركزية تفاعلية للصفين الثاني والثالث المتوسط — مدرسة تربية الأجيال الأهلية">
+<title>اختبارات مركزية — متوسطة تربية الأجيال الأهلية</title>
+<meta name="description" content="نماذج اختبارات مركزية تفاعلية للصفين الثاني والثالث المتوسط — متوسطة تربية الأجيال الأهلية">
 <style>
 :root{--navy:#123a6d;--navy2:#0b2a52;--teal:#0e9594;--teal2:#0b7a79;--gold:#f4b942;--bg:#f2f6fb;--card:#fff;--text:#17263b;--muted:#5b6b80;--line:#dbe5f0;--good:#12805c;--goodbg:#e6f6ef;--bad:#c0392b;--badbg:#fdecea;--radius:18px;--shadow:0 10px 30px rgba(18,58,109,.10)}
 *{box-sizing:border-box}html{scroll-behavior:smooth}
@@ -12,7 +12,8 @@ body{margin:0;font-family:"Segoe UI",Tahoma,Arial,sans-serif;background:var(--bg
 a{color:inherit;text-decoration:none}button{font-family:inherit;cursor:pointer}
 header{background:linear-gradient(135deg,var(--navy2),var(--navy) 55%,var(--teal2));color:#fff;padding:34px 18px 54px;text-align:center;position:relative;overflow:hidden}
 header::after{content:"";position:absolute;inset:auto -10% -70px -10%;height:110px;background:var(--bg);border-radius:50% 50% 0 0}
-.badge{display:inline-block;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.35);padding:3px 16px;border-radius:999px;font-size:.92rem}
+.badge{display:inline-flex;align-items:center;gap:12px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.35);padding:6px 20px 6px 12px;border-radius:999px;font-size:1.02rem;font-weight:700}
+.badge img{height:52px;width:auto;background:#fff;border-radius:14px;padding:3px}
 header h1{margin:12px 0 4px;font-size:clamp(1.7rem,4.5vw,2.7rem);line-height:1.35}
 header p{margin:0 auto;max-width:720px;color:#d9e8f7}
 .wrap{max-width:1080px;margin:-34px auto 60px;padding:0 16px;position:relative;z-index:2}
@@ -92,12 +93,12 @@ footer{text-align:center;color:var(--muted);padding:26px 16px 40px;font-size:.95
 </head>
 <body>
 <header>
-  <span class="badge">مدرسة تربية الأجيال الأهلية</span>
+  <span class="badge"><img src="logo.png" alt="شعار متوسطة تربية الأجيال الأهلية — أكثر من ربع قرن">متوسطة تربية الأجيال الأهلية</span>
   <h1>الاختبارات المركزية</h1>
   <p>نماذج اختبارات تفاعلية للصفين الثاني والثالث المتوسط — حلّ السؤال وشاهد الإجابة والشرح مباشرة، أو جرّب محاكاة كاملة للاختبار بمؤقّت.</p>
 </header>
 <main class="wrap" id="app"></main>
-<footer>اختبارات مركزية — مدرسة تربية الأجيال الأهلية · نماذج تدريبية لمساعدة الطلاب على الاستعداد، وليست أسئلة الاختبار الرسمي.</footer>
+<footer>اختبارات مركزية — متوسطة تربية الأجيال الأهلية · نماذج تدريبية لمساعدة الطلاب على الاستعداد، وليست أسئلة الاختبار الرسمي.</footer>
 <script src="data.js"></script>
 <script>
 const DATA = window.EXAM_DATA || {grades:[]};
