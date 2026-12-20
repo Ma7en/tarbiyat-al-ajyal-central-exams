@@ -64,7 +64,6 @@ header p{margin:0 auto;max-width:720px;color:#d9e8f7}
 .frac{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;margin:0 .18em;line-height:1.15;font-size:.88em}
 .frac .den{border-top:1.6px solid currentColor;padding:0 .28em}
 .frac .num{padding:0 .28em}
-.sqrt{display:inline-block;transform:scaleX(-1)}
 sup{font-size:.68em}
 .qtext .en,.passage .en{direction:ltr;text-align:left}
 img.qimg{max-width:100%;border:1px solid var(--line);border-radius:12px;margin:8px 0;background:#fff}
@@ -119,7 +118,7 @@ const SUPMAP = {'⁰':'٠','¹':'١','²':'٢','³':'٣','⁴':'٤','⁵':'٥','
 const fmt = s => esc(s)
   .replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹⁻]+/g, m => '<sup>' + [...m].map(c=>SUPMAP[c]).join('') + '</sup>')
   .replace(/([٠-٩]+)\/([٠-٩]+)/g, '<span class="frac"><span class="num">$1</span><span class="den">$2</span></span>')
-  .replace(/√/g, '<span class="sqrt">√</span>')
+  .replace(/√(\([^)]*\)|[٠-٩]+|[سصع])/g, '$1√')
   .replace(/(^|[\s(=])−([٠-٩])/g, '$1\u200F−$2');
 
 let quiz = null, timerId = null;
