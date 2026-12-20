@@ -120,7 +120,7 @@ const SUPMAP = {'⁰':'٠','¹':'١','²':'٢','³':'٣','⁴':'٤','⁵':'٥','
 // Arabic-Indic superscript exponents, fraction/negative direction fixes
 const fmt = s => esc(s)
   .replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹⁻]+/g, m => '<sup>' + [...m].map(c=>SUPMAP[c]).join('') + '</sup>')
-  .replace(/([٠-٩]+)\/([٠-٩]+)/g, '<span class="frac"><span class="num">$1</span><span class="den">$2</span></span>')
+  .replace(/([٠-٩]+|[سصع])\/([٠-٩]+|[سصع])/g, '<span class="frac"><span class="num">$1</span><span class="den">$2</span></span>')
   .replace(/√(\([^)]*\)|[٠-٩]+|[سصع])/g, '<span class="rad"><span class="radicand">$1</span><span class="radsign">√</span></span>')
   .replace(/(^|[\s(=])−([٠-٩])/g, '$1\u200F−$2');
 
