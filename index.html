@@ -108,6 +108,7 @@ const DATA = window.EXAM_DATA || {grades:[]};
 const app = document.getElementById('app');
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const LETTERS = ['أ','ب','ج','د','هـ','و'];
+const toAr = n => String(n).replace(/[0-9]/g, d => '٠١٢٣٤٥٦٧٨٩'[d]);
 let quiz = null, timerId = null;
 
 function allModels(){const out=[];DATA.grades.forEach(g=>g.subjects.forEach(s=>s.models.forEach(m=>out.push({g,s,m}))));return out;}
@@ -121,15 +122,15 @@ function home(){
   stopTimer(); quiz=null;
   const models=allModels();
   let h=`<div class="stats">
-    <div class="stat"><b>${DATA.grades.length}</b><span>صفّان دراسيان</span></div>
-    <div class="stat"><b>${DATA.grades.reduce((a,g)=>a+g.subjects.length,0)}</b><span>أقسام مواد</span></div>
-    <div class="stat"><b>${models.length}</b><span>نموذج اختبار</span></div>
-    <div class="stat"><b>${totalQuestions()}</b><span>سؤال تفاعلي</span></div></div>`;
+    <div class="stat"><b>${toAr(DATA.grades.length)}</b><span>صفّان دراسيان</span></div>
+    <div class="stat"><b>${toAr(DATA.grades.reduce((a,g)=>a+g.subjects.length,0))}</b><span>أقسام مواد</span></div>
+    <div class="stat"><b>${toAr(models.length)}</b><span>نموذج اختبار</span></div>
+    <div class="stat"><b>${toAr(totalQuestions())}</b><span>سؤال تفاعلي</span></div></div>`;
   DATA.grades.forEach(g=>{
     h+=`<section class="grade"><h2>${esc(g.name)}</h2><p class="sub">اختر المادة لعرض نماذجها التفاعلية</p><div class="subjects">`;
     g.subjects.forEach(s=>{
       const q=s.models.reduce((a,m)=>a+m.questions.length,0);
-      h+=`<a class="subject" href="#/${g.id}/${s.id}"><div class="icon">${esc(s.icon||'📝')}</div><h3>${esc(s.name)}</h3><p>${esc(s.scope||'')}</p><span class="count">${s.models.length} نموذج · ${q} سؤال</span></a>`;
+      h+=`<a class="subject" href="#/${g.id}/${s.id}"><div class="icon">${esc(s.icon||'📝')}</div><h3>${esc(s.name)}</h3><p>${esc(s.scope||'')}</p><span class="count">${toAr(s.models.length)} نموذج · ${toAr(q)} سؤال</span></a>`;
     });
     h+='</div></section>';
   });
@@ -147,8 +148,8 @@ function subjectPage(gid,sid){
     const sc=savedScore(m.id);
     h+=`<div class="model"><h3>${esc(m.title)}</h3>
       <p><span class="tag ${m.source==='pdf'?'pdf':'ours'}">${m.source==='pdf'?'نموذج اختبار مركزي':'نموذج تدريبي من إعدادنا'}</span>
-      ${sc?`<span class="tag done">أفضل نتيجة: ${sc.best} من ${sc.total}</span>`:''}</p>
-      <p>${m.questions.length} سؤال · ${m.points||m.questions.reduce((a,q)=>a+(q.points||1),0)} درجة${m.minutes?` · ${m.minutes} دقيقة`:''}</p>
+      ${sc?`<span class="tag done">أفضل نتيجة: ${toAr(sc.best)} من ${toAr(sc.total)}</span>`:''}</p>
+      <p>${toAr(m.questions.length)} سؤال · ${toAr(m.points||m.questions.reduce((a,q)=>a+(q.points||1),0))} درجة${m.minutes?` · ${toAr(m.minutes)} دقيقة`:''}</p>
       <div class="modepick">
         <a class="btn" href="#/${g.id}/${s.id}/${m.id}/train">تدريب فوري</a>
         <a class="btn secondary" href="#/${g.id}/${s.id}/${m.id}/exam">محاكاة اختبار</a>
@@ -166,7 +167,7 @@ function startQuiz(gid,sid,mid,mode){
   if(mode==='exam'){stopTimer();timerId=setInterval(()=>{quiz.seconds--;const t=document.getElementById('timer');if(t)t.textContent=fmtTime(quiz.seconds);if(quiz.seconds<=0)finishQuiz();},1000);}
 }
 function stopTimer(){if(timerId){clearInterval(timerId);timerId=null;}}
-function fmtTime(sec){sec=Math.max(0,sec);return Math.floor(sec/60)+':'+String(sec%60).padStart(2,'0');}
+function fmtTime(sec){sec=Math.max(0,sec);return toAr(Math.floor(sec/60))+':'+toAr(String(sec%60).padStart(2,'0'));}
 
 function renderQuestion(keepScroll){
   const scrollY=keepScroll?window.scrollY:0;
@@ -175,13 +176,13 @@ function renderQuestion(keepScroll){
   let h=`<p class="crumb"><a href="#/">الرئيسية</a> ← <a href="#/${g.id}/${s.id}">${esc(s.name)} — ${esc(g.name)}</a> ← ${esc(m.title)}</p>
   <section class="panel">
     <div class="qmeta"><span>${mode==='train'?'وضع التدريب الفوري':'محاكاة اختبار'}</span>
-    ${mode==='exam'?`<span class="timer">الوقت المتبقي: <span id="timer">${fmtTime(quiz.seconds)}</span></span>`:`<span>أجبت عن ${answered} من ${total}</span>`}</div>
+    ${mode==='exam'?`<span class="timer">الوقت المتبقي: <span id="timer">${fmtTime(quiz.seconds)}</span></span>`:`<span>أجبت عن ${toAr(answered)} من ${toAr(total)}</span>`}</div>
     <div class="qnums">${m.questions.map((qq,i)=>{
       let cls='qnum';
       if(quiz.checked[i]&&mode==='train'&&qq.type!=='essay')cls+=quiz.answers[i]===qq.answer?' correct':' wrong';
       else if(quiz.answers[i]!==undefined&&quiz.answers[i]!=='')cls+=' answered';
       if(i===idx)cls+=' current';
-      return `<button class="${cls}" onclick="goTo(${i})" title="السؤال ${i+1}">${i+1}</button>`;
+      return `<button class="${cls}" onclick="goTo(${i})" title="السؤال ${toAr(i+1)}">${toAr(i+1)}</button>`;
     }).join('')}</div>
     <div class="progress"><i style="width:${(idx)/total*100}%"></i></div>`;
   if(q.passage)h+=`<div class="passage" ${q.lang==='en'?'dir="ltr" style="text-align:left"':''}>${esc(q.passage)}</div>`;
@@ -267,8 +268,8 @@ function finishQuiz(){
   const pct=r.total?Math.round(r.score/r.total*100):0;
   let h=`<p class="crumb"><a href="#/">الرئيسية</a> ← <a href="#/${g.id}/${s.id}">${esc(s.name)} — ${esc(g.name)}</a> ← ${esc(m.title)}</p>
   <section class="panel"><div class="score">
-    <div class="big">${r.score} من ${r.total}</div>
-    <p>نتيجتك في الأسئلة الموضوعية: ${pct}% · إجابات صحيحة ${r.correct} من ${r.objective} سؤالًا موضوعيًا${m.questions.some(x=>x.type==='essay')?' · الأسئلة المقالية تُراجع بالإجابة النموذجية أسفل':''}</p>
+    <div class="big">${toAr(r.score)} من ${toAr(r.total)}</div>
+    <p>نتيجتك في الأسئلة الموضوعية: ${toAr(pct)}٪ · إجابات صحيحة ${toAr(r.correct)} من ${toAr(r.objective)} سؤالًا موضوعيًا${m.questions.some(x=>x.type==='essay')?' · الأسئلة المقالية تُراجع بالإجابة النموذجية أسفل':''}</p>
     <div class="modepick" style="justify-content:center">
       <a class="btn" href="#/${g.id}/${s.id}/${m.id}/train">إعادة التدريب</a>
       <a class="btn secondary" href="#/${g.id}/${s.id}">نماذج ${esc(s.name)} الأخرى</a>
@@ -276,13 +277,13 @@ function finishQuiz(){
     </div></div><div class="review">`;
   m.questions.forEach((qq,i)=>{
     if(qq.type==='essay'){
-      h+=`<div class="item"><p><b>السؤال ${i+1} (مقالي):</b> ${esc(qq.text)}</p>${qq.figureSvg?`<div class="figure">${qq.figureSvg}</div>`:''}
+      h+=`<div class="item"><p><b>السؤال ${toAr(i+1)} (مقالي):</b> ${esc(qq.text)}</p>${qq.figureSvg?`<div class="figure">${qq.figureSvg}</div>`:''}
       <p class="muted">إجابتك: ${esc(quiz.answers[i]||'— لم تُجب —')}</p>
       <p><b>الإجابة النموذجية:</b> ${esc(qq.modelAnswer||'')}</p>${qq.explanation?`<p>${esc(qq.explanation)}</p>`:''}</div>`;
     }else{
       const opts=qq.type==='tf'?['صواب','خطأ']:(qq.options||[]);
       const ok=quiz.answers[i]===qq.answer;
-      h+=`<div class="item ${ok?'ok':'no'}"><p><b>السؤال ${i+1}:</b> ${esc(qq.text)}</p>${qq.figureSvg?`<div class="figure">${qq.figureSvg}</div>`:''}
+      h+=`<div class="item ${ok?'ok':'no'}"><p><b>السؤال ${toAr(i+1)}:</b> ${esc(qq.text)}</p>${qq.figureSvg?`<div class="figure">${qq.figureSvg}</div>`:''}
       <p>${ok?'✓ إجابتك صحيحة':'✗ إجابتك: '+esc(opts[quiz.answers[i]]??'— لم تُجب —')}</p>
       ${ok?'':`<p><b>الإجابة الصحيحة:</b> ${esc(opts[qq.answer])}</p>`}
       ${qq.explanation?`<p>${esc(qq.explanation)}</p>`:''}</div>`;
