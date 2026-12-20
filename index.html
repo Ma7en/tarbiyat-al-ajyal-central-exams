@@ -65,6 +65,9 @@ header p{margin:0 auto;max-width:720px;color:#d9e8f7}
 .frac .den{border-top:1.6px solid currentColor;padding:0 .28em}
 .frac .num{padding:0 .28em}
 sup{font-size:.68em}
+.rad{display:inline-flex;direction:rtl;align-items:flex-start;vertical-align:middle;margin:0 .1em}
+.radicand{border-top:2px solid currentColor;padding:.1em .18em 0}
+.radsign{transform:scaleX(-1);font-size:1.2em;line-height:1}
 .qtext .en,.passage .en{direction:ltr;text-align:left}
 img.qimg{max-width:100%;border:1px solid var(--line);border-radius:12px;margin:8px 0;background:#fff}
 .figure{border:1px solid var(--line);border-radius:14px;background:#fbfdff;padding:14px;margin:12px 0;text-align:center}
@@ -118,7 +121,7 @@ const SUPMAP = {'⁰':'٠','¹':'١','²':'٢','³':'٣','⁴':'٤','⁵':'٥','
 const fmt = s => esc(s)
   .replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹⁻]+/g, m => '<sup>' + [...m].map(c=>SUPMAP[c]).join('') + '</sup>')
   .replace(/([٠-٩]+)\/([٠-٩]+)/g, '<span class="frac"><span class="num">$1</span><span class="den">$2</span></span>')
-  .replace(/√(\([^)]*\)|[٠-٩]+|[سصع])/g, '$1√')
+  .replace(/√(\([^)]*\)|[٠-٩]+|[سصع])/g, '<span class="rad"><span class="radicand">$1</span><span class="radsign">√</span></span>')
   .replace(/(^|[\s(=])−([٠-٩])/g, '$1\u200F−$2');
 
 let quiz = null, timerId = null;
