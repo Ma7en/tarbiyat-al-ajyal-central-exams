@@ -61,6 +61,8 @@ header p{margin:0 auto;max-width:720px;color:#d9e8f7}
 .qnum.current{background:var(--navy);border-color:var(--navy);color:#fff}
 .passage{background:#f7faff;border:1px solid var(--line);border-inline-start:5px solid var(--navy);border-radius:12px;padding:14px 18px;margin:14px 0;white-space:pre-wrap}
 .qtext{font-size:1.18rem;font-weight:700;margin:16px 0 12px;white-space:pre-wrap}
+.frac{direction:rtl;unicode-bidi:isolate}
+sup{font-size:.68em}
 .qtext .en,.passage .en{direction:ltr;text-align:left}
 img.qimg{max-width:100%;border:1px solid var(--line);border-radius:12px;margin:8px 0;background:#fff}
 .figure{border:1px solid var(--line);border-radius:14px;background:#fbfdff;padding:14px;margin:12px 0;text-align:center}
@@ -109,6 +111,13 @@ const app = document.getElementById('app');
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const LETTERS = ['أ','ب','ج','د','هـ','و'];
 const toAr = n => String(n).replace(/[0-9]/g, d => '٠١٢٣٤٥٦٧٨٩'[d]);
+const SUPMAP = {'⁰':'٠','¹':'١','²':'٢','³':'٣','⁴':'٤','⁵':'٥','⁶':'٦','⁷':'٧','⁸':'٨','⁹':'٩','⁻':'−'};
+// Arabic-Indic superscript exponents, fraction/negative direction fixes
+const fmt = s => esc(s)
+  .replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹⁻]+/g, m => '<sup>' + [...m].map(c=>SUPMAP[c]).join('') + '</sup>')
+  .replace(/([٠-٩]+)\/([٠-٩]+)/g, '<span class="frac">$1/$2</span>')
+  .replace(/(^|[\s(=])−([٠-٩])/g, '$1\u200F−$2');
+
 let quiz = null, timerId = null;
 
 function allModels(){const out=[];DATA.grades.forEach(g=>g.subjects.forEach(s=>s.models.forEach(m=>out.push({g,s,m}))));return out;}
@@ -185,8 +194,8 @@ function renderQuestion(keepScroll){
       return `<button class="${cls}" onclick="goTo(${i})" title="السؤال ${toAr(i+1)}">${toAr(i+1)}</button>`;
     }).join('')}</div>
     <div class="progress"><i style="width:${(idx)/total*100}%"></i></div>`;
-  if(q.passage)h+=`<div class="passage" ${q.lang==='en'?'dir="ltr" style="text-align:left"':''}>${esc(q.passage)}</div>`;
-  h+=`<div class="qtext" ${q.lang==='en'?'dir="ltr" style="text-align:left"':''}>${esc(q.text)}</div>`;
+  if(q.passage)h+=`<div class="passage" ${q.lang==='en'?'dir="ltr" style="text-align:left"':''}>${fmt(q.passage)}</div>`;
+  h+=`<div class="qtext" ${q.lang==='en'?'dir="ltr" style="text-align:left"':''}>${fmt(q.text)}</div>`;
   if(q.figureSvg)h+=`<div class="figure">${q.figureSvg}</div>`;
   if(q.image)h+=`<img class="qimg" src="${esc(q.image)}" alt="صورة مرتبطة بالسؤال">`;
   const checked=quiz.checked[idx], chosen=quiz.answers[idx];
@@ -199,7 +208,7 @@ function renderQuestion(keepScroll){
       let cls='opt';
       if(chosen===i)cls+=' sel';
       if(checked&&mode==='train'){if(i===q.answer)cls+=' correct';else if(chosen===i)cls+=' wrong';}
-      h+=`<button class="${cls}" ${checked?'disabled':''} onclick="choose(${i})" ${q.lang==='en'?'dir="ltr" style="text-align:left"':''}><span class="letter">${q.type==='tf'?(i===0?'✓':'✗'):LETTERS[i]}</span>${esc(op)}</button>`;
+      h+=`<button class="${cls}" ${checked?'disabled':''} onclick="choose(${i})" ${q.lang==='en'?'dir="ltr" style="text-align:left"':''}><span class="letter">${q.type==='tf'?(i===0?'✓':'✗'):LETTERS[i]}</span>${fmt(op)}</button>`;
     });
     h+='</div>';
   }
@@ -228,14 +237,14 @@ function showFeedback(){
   if(!fb)return;
   if(q.type==='essay'){
     fb.className='feedback show info';
-    fb.innerHTML=`<b>الإجابة النموذجية:</b>\n${esc(q.modelAnswer||'')}${q.explanation?`\n\n${esc(q.explanation)}`:''}\n\nقارن إجابتك بالإجابة النموذجية وقيّم نفسك.`;
+    fb.innerHTML=`<b>الإجابة النموذجية:</b>\n${fmt(q.modelAnswer||'')}${q.explanation?`\n\n${fmt(q.explanation)}`:''}\n\nقارن إجابتك بالإجابة النموذجية وقيّم نفسك.`;
     return;
   }
   const opts=q.type==='tf'?['صواب','خطأ']:(q.options||[]);
   const ok=chosen===q.answer;
   fb.className='feedback show '+(ok?'good':'bad');
-  fb.innerHTML=(ok?'<b>إجابة صحيحة، أحسنت!</b>':`<b>إجابة غير صحيحة.</b> الإجابة الصحيحة: <b>${esc(opts[q.answer])}</b>`)
-    +(q.explanation?`\n${esc(q.explanation)}`:'');
+  fb.innerHTML=(ok?'<b>إجابة صحيحة، أحسنت!</b>':`<b>إجابة غير صحيحة.</b> الإجابة الصحيحة: <b>${fmt(opts[q.answer])}</b>`)
+    +(q.explanation?`\n${fmt(q.explanation)}`:'');
 }
 function goTo(i){
   const q=quiz.m.questions[quiz.idx];
@@ -277,16 +286,16 @@ function finishQuiz(){
     </div></div><div class="review">`;
   m.questions.forEach((qq,i)=>{
     if(qq.type==='essay'){
-      h+=`<div class="item"><p><b>السؤال ${toAr(i+1)} (مقالي):</b> ${esc(qq.text)}</p>${qq.figureSvg?`<div class="figure">${qq.figureSvg}</div>`:''}
+      h+=`<div class="item"><p><b>السؤال ${toAr(i+1)} (مقالي):</b> ${fmt(qq.text)}</p>${qq.figureSvg?`<div class="figure">${qq.figureSvg}</div>`:''}
       <p class="muted">إجابتك: ${esc(quiz.answers[i]||'— لم تُجب —')}</p>
-      <p><b>الإجابة النموذجية:</b> ${esc(qq.modelAnswer||'')}</p>${qq.explanation?`<p>${esc(qq.explanation)}</p>`:''}</div>`;
+      <p><b>الإجابة النموذجية:</b> ${fmt(qq.modelAnswer||'')}</p>${qq.explanation?`<p>${fmt(qq.explanation)}</p>`:''}</div>`;
     }else{
       const opts=qq.type==='tf'?['صواب','خطأ']:(qq.options||[]);
       const ok=quiz.answers[i]===qq.answer;
-      h+=`<div class="item ${ok?'ok':'no'}"><p><b>السؤال ${toAr(i+1)}:</b> ${esc(qq.text)}</p>${qq.figureSvg?`<div class="figure">${qq.figureSvg}</div>`:''}
+      h+=`<div class="item ${ok?'ok':'no'}"><p><b>السؤال ${toAr(i+1)}:</b> ${fmt(qq.text)}</p>${qq.figureSvg?`<div class="figure">${qq.figureSvg}</div>`:''}
       <p>${ok?'✓ إجابتك صحيحة':'✗ إجابتك: '+esc(opts[quiz.answers[i]]??'— لم تُجب —')}</p>
-      ${ok?'':`<p><b>الإجابة الصحيحة:</b> ${esc(opts[qq.answer])}</p>`}
-      ${qq.explanation?`<p>${esc(qq.explanation)}</p>`:''}</div>`;
+      ${ok?'':`<p><b>الإجابة الصحيحة:</b> ${fmt(opts[qq.answer])}</p>`}
+      ${qq.explanation?`<p>${fmt(qq.explanation)}</p>`:''}</div>`;
     }
   });
   h+='</div></section>';
